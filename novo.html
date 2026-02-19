@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leitor de Livro EPUB</title>
+    <script src="https://cdn.jsdelivr.net/npm/epubjs/dist/epub.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f4f4f4;
+        }
+        #viewer {
+            width: 100%;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <div id="viewer"></div>
+
+    <script>
+        // Substitua "meu-livro.epub" pelo caminho do seu arquivo
+        const book = ePub("meu-livro.epub");
+        const rendition = book.renderTo("viewer", {
+            width: "100%",
+            height: "100%"
+        });
+        rendition.display();
+    </script>
+</body>
+</html>
